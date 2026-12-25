@@ -20,7 +20,7 @@
       color: #1e1b4b;
     }
     h1 { font-size: 1.5rem; margin: 0 0 1rem; }
-    h2 { font-size: 1.1rem; margin: 1.5rem 0 0.5rem; }
+    h2 { font-size: 1.1rem; margin: 0 0 0.5rem; }
     .card {
       background: white;
       border-radius: 0.75rem;
@@ -51,77 +51,72 @@
       width: 100%;
     }
     button.klein { width: auto; padding: 0.3rem 0.6rem; font-size: 0.8rem; background: #e11d48; margin: 0; }
-    .eintrag {
-      border-bottom: 1px solid #e5e7eb;
-      padding: 0.5rem 0;
-      font-size: 0.95rem;
-    }
+    button.sekundaer { background: #6366f1; }
+    .eintrag { border-bottom: 1px solid #e5e7eb; padding: 0.5rem 0; font-size: 0.95rem; }
     .eintrag:last-child { border-bottom: none; }
     .meta { color: #6b7280; font-size: 0.8rem; }
+    .hinweis { font-size: 0.85rem; color: #4338ca; min-height: 1.2em; }
   </style>
 </head>
 <body>
   <h1>Calisthenics Logbuch</h1>
 
   <div class="card">
-    <h2 style="margin-top:0">Neuer Eintrag</h2>
-    <label>Datum
-      <input type="date" id="datum">
-    </label>
-    <label>Übung
-      <select id="uebung"></select>
-    </label>
+    <h2>Neuer Eintrag</h2>
+    <label>Datum <input type="date" id="datum"></label>
+    <label>Übung <select id="uebung"></select></label>
     <div class="row">
-      <div>
-        <label>Sätze
-          <input type="number" id="saetze" min="1" value="3">
-        </label>
-      </div>
-      <div>
-        <label>Wdh. pro Satz
-          <input type="number" id="wiederholungen" min="1" value="8">
-        </label>
-      </div>
+      <div><label>Sätze <input type="number" id="saetze" min="1" value="3"></label></div>
+      <div><label>Wdh. pro Satz <input type="number" id="wiederholungen" min="1" value="8"></label></div>
     </div>
-    <label>Notiz
-      <textarea id="notiz" rows="2"></textarea>
-    </label>
+    <label>Notiz <textarea id="notiz" rows="2"></textarea></label>
     <button id="speichern">Speichern</button>
   </div>
 
   <div class="card">
-    <h2 style="margin-top:0">Neue Übung</h2>
-    <div class="row">
-      <input type="text" id="neueUebung" placeholder="z. B. Muscle-Up">
-      <button id="uebungHinzufuegen" style="width:auto;margin-top:0">+</button>
-    </div>
+    <h2>Plan & Austausch</h2>
+    <button id="planImport" class="sekundaer">Plan importieren (plan.json)</button>
+    <input type="file" id="planDatei" accept="application/json,.json" hidden>
+    <button id="exportieren" class="sekundaer">Ergebnisse exportieren</button>
+    <p id="hinweis" class="hinweis"></p>
   </div>
 
   <div class="card">
-    <h2 style="margin-top:0">Verlauf</h2>
+    <h2>Mein Plan</h2>
+    <div id="plan"><p class="meta">Noch kein Plan importiert.</p></div>
+  </div>
+
+  <div class="card">
+    <h2>Verlauf</h2>
     <div id="verlauf"></div>
   </div>
 
   <script>
     const STANDARD_UEBUNGEN = ["Pull-Ups", "Push-ups", "Squats", "Knee Raises"];
     const SCHLUESSEL = "calisthenics-logbuch-v1";
+    const PLAN_SCHLUESSEL = "calisthenics-plan-v1";
 
     let daten = { uebungen: [...STANDARD_UEBUNGEN], eintraege: [] };
+    let plan = null;
 
     try {
       const gespeichert = JSON.parse(localStorage.getItem(SCHLUESSEL));
       if (gespeichert) daten = gespeichert;
+      plan = JSON.parse(localStorage.getItem(PLAN_SCHLUESSEL));
     } catch (e) { /* ungültige Daten: Standardwerte verwenden */ }
 
     const el = (id) => document.getElementById(id);
+    const esc = (t) => String(t).replace(/[&<>"']/g, (c) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
     function speichern() {
       localStorage.setItem(SCHLUESSEL, JSON.stringify(daten));
     }
 
+    function hinweis(text) { el("hinweis").textContent = text; }
+
     function uebungenAnzeigen() {
-      el("uebung").innerHTML = daten.uebungen
-        .map((u) => `<option>${u}</option>`).join("");
+      el("uebung").innerHTML = daten.uebungen.map((u) => `<option>${esc(u)}</option>`).join("");
     }
 
     function verlaufAnzeigen() {
@@ -132,10 +127,39 @@
       }
       el("verlauf").innerHTML = liste.map((e) => `
         <div class="eintrag">
-          <strong>${e.uebung}</strong>: ${e.saetze} × ${e.wiederholungen}
-          <div class="meta">${e.datum}${e.notiz ? " · " + e.notiz : ""}</div>
+          <strong>${esc(e.uebung)}</strong>: ${e.saetze} × ${e.wiederholungen}
+          <div class="meta">${esc(e.datum)}${e.notiz ? " · " + esc(e.notiz) : ""}</div>
           <button class="klein" data-id="${e.id}">Löschen</button>
         </div>`).join("");
+    }
+
+    function planAnzeigen() {
+      if (!plan) {
+        el("plan").innerHTML = '<p class="meta">Noch kein Plan importiert.</p>';
+        return;
+      }
+      el("plan").innerHTML = `<p class="meta">Für: ${esc(plan.kunde)} · Start ${esc(plan.zeitraum.start)}</p>` +
+        plan.einheiten.map((t) => `
+          <div class="eintrag">
+            <strong>Woche ${t.woche}, ${esc(t.tag)}</strong>
+            <div class="meta">${t.uebungen.map((u) =>
+              `${esc(u.name)}: ${u.saetze} × ${u.wiederholungen}`).join(" · ")}</div>
+          </div>`).join("");
+    }
+
+    // Prüft die Plan-Datei, bevor sie übernommen wird
+    function planPruefen(obj) {
+      if (!obj || obj.version !== 1) return "Unbekannte oder fehlende Version.";
+      if (typeof obj.kunde !== "string" || !obj.zeitraum || !Array.isArray(obj.einheiten))
+        return "Pflichtfelder fehlen (kunde, zeitraum, einheiten).";
+      for (const t of obj.einheiten) {
+        if (!Array.isArray(t.uebungen)) return "Ungültige Trainingseinheit.";
+        for (const u of t.uebungen) {
+          if (typeof u.name !== "string" || !(u.saetze > 0) || !(u.wiederholungen > 0))
+            return "Ungültige Übung im Plan.";
+        }
+      }
+      return null;
     }
 
     el("speichern").addEventListener("click", () => {
@@ -150,15 +174,48 @@
       el("notiz").value = "";
       speichern();
       verlaufAnzeigen();
+      hinweis("Eintrag gespeichert.");
     });
 
-    el("uebungHinzufuegen").addEventListener("click", () => {
-      const name = el("neueUebung").value.trim();
-      if (!name || daten.uebungen.includes(name)) return;
-      daten.uebungen.push(name);
-      el("neueUebung").value = "";
-      speichern();
-      uebungenAnzeigen();
+    el("planImport").addEventListener("click", () => el("planDatei").click());
+
+    el("planDatei").addEventListener("change", async (ev) => {
+      const datei = ev.target.files[0];
+      if (!datei) return;
+      try {
+        const obj = JSON.parse(await datei.text());
+        const fehler = planPruefen(obj);
+        if (fehler) { hinweis("Import fehlgeschlagen: " + fehler); return; }
+        plan = obj;
+        localStorage.setItem(PLAN_SCHLUESSEL, JSON.stringify(plan));
+        planAnzeigen();
+        hinweis("Plan importiert.");
+      } catch (e) {
+        hinweis("Import fehlgeschlagen: Datei ist kein gültiges JSON.");
+      }
+      ev.target.value = "";
+    });
+
+    el("exportieren").addEventListener("click", () => {
+      const ausgabe = {
+        version: 1,
+        plan_kunde: plan ? plan.kunde : "",
+        exportiert_am: new Date().toISOString(),
+        eintraege: daten.eintraege.map((e) => ({
+          datum: e.datum, uebung: e.uebung, saetze: e.saetze,
+          wiederholungen: e.wiederholungen, notiz: e.notiz
+        }))
+      };
+      const blob = new Blob([JSON.stringify(ausgabe, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `ergebnisse_${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      hinweis("Export erstellt. Datei kann jetzt geteilt werden.");
     });
 
     el("verlauf").addEventListener("click", (ev) => {
@@ -172,6 +229,7 @@
     el("datum").value = new Date().toISOString().slice(0, 10);
     uebungenAnzeigen();
     verlaufAnzeigen();
+    planAnzeigen();
 
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("sw.js");
