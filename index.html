@@ -162,6 +162,24 @@
   .ov-hist .row{display:flex; justify-content:space-between; gap:10px; padding:3px 0;}
   .ov-hist .d{color:var(--teal);} .ov-hist .v{color:var(--chalk-dim); text-align:right;}
   .ov-empty{color:var(--chalk-dim); font-family:'JetBrains Mono',monospace; font-size:12px; padding:20px 0; text-align:center;}
+  .analytics-head{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:8px 0 22px;}
+  .analytics-kpi{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:13px;}
+  .analytics-kpi strong{display:block;color:var(--teal);font:700 23px 'JetBrains Mono',monospace;}
+  .analytics-kpi span{color:var(--chalk-dim);font:10px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.08em;}
+  .ov-chart{margin-top:12px;padding:10px;background:var(--surface-2);border:1px solid var(--line);border-radius:5px;}
+  .ov-chart-head{display:flex;justify-content:space-between;gap:8px;color:var(--chalk-dim);font:10px 'JetBrains Mono',monospace;margin-bottom:6px;}
+  .ov-chart svg{display:block;width:100%;height:88px;overflow:visible;}
+  .ov-chart .chart-empty{font:11px 'JetBrains Mono',monospace;color:var(--chalk-dim);padding:16px 2px;}
+  .ov-detail{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;}
+  .ov-detail span{font:10px 'JetBrains Mono',monospace;color:var(--chalk-dim);background:var(--surface-2);padding:5px 7px;border-radius:3px;}
+  .data-panel{background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:16px;margin:8px 0 18px;}
+  .data-panel h3{font:12px 'JetBrains Mono',monospace;color:var(--orange);letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px;}
+  .data-panel p{color:var(--chalk-dim);font-size:13px;line-height:1.55;margin:0 0 12px;}
+  .data-actions{display:flex;gap:8px;flex-wrap:wrap;}
+  .data-actions button{font:11px 'JetBrains Mono',monospace;padding:10px 12px;border-radius:4px;border:1px solid var(--line);background:var(--surface-2);color:var(--chalk);cursor:pointer;}
+  .data-actions button.primary{background:var(--teal);color:#082018;border-color:var(--teal);font-weight:700;}
+  .data-actions button.danger{border-color:var(--danger);color:var(--danger);}
+  .data-status{font:11px 'JetBrains Mono',monospace;color:var(--teal);margin-top:10px;min-height:14px;}
   footer{text-align:center; padding:26px 20px 10px; font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--chalk-dim);}
 </style>
 </head>
@@ -180,6 +198,7 @@
 <div class="tabs">
   <button class="tab active" id="tabTraining">Training</button>
   <button class="tab" id="tabUebersicht">Übersicht</button>
+  <button class="tab" id="tabDaten">Daten</button>
   <button class="tab" id="importSampleBtn" title="Trainingsplan-Datei hochladen">Trainingsplan hochladen</button><input type="file" id="planUploadInput" accept=".json,application/json" hidden>
 </div>
 
@@ -189,6 +208,12 @@
 </div>
 <div id="viewUebersicht" style="display:none">
   <main id="ov"></main>
+</div>
+<div id="viewDaten" style="display:none">
+  <main>
+    <div class="data-panel"><h3>Datensicherung</h3><p>Exportiere deinen vollständigen Stand inklusive Trainingsplan, sämtlicher Wochen-Einträge, Hinweise und Abweichungen. Die Sicherungsdatei kannst du später wieder importieren oder auf einem anderen Gerät verwenden.</p><div class="data-actions"><button class="primary" id="exportAllBtn">Alle Einträge exportieren</button><button id="importBackupBtn">Sicherung importieren</button><input type="file" id="backupInput" accept=".json,application/json" hidden></div><div class="data-status" id="backupStatus"></div></div>
+    <div class="data-panel"><h3>Applikation zurücksetzen</h3><p>Löscht Trainingsplan und alle gespeicherten Trainingsdaten aus dieser App. Exportiere vorher eine Sicherung, wenn du später wiederherstellen möchtest. Dieser Schritt kann nicht rückgängig gemacht werden.</p><div class="data-actions"><button class="danger" id="resetAllBtn">Alle Daten zurücksetzen</button></div></div>
+  </main>
 </div>
 
 <div class="toast" id="toast">Gespeichert</div>
@@ -301,6 +326,7 @@ const DEFAULT_PLAN = {
 };
 
 let plans = {};
+let plansActive = false;
 let allLogs = {};
 let draftLog = {};
 let activeDay = DAY_KEYS[(new Date().getDay()+6)%7];
@@ -329,15 +355,20 @@ async function loadAll(){
   // Plan-Daten erst anzeigen, wenn der Nutzer einen Datensatz ausdrücklich importiert/aktiviert hat.
   let planEnabled = false;
   try{ const flag = await window.storage.get('app:planEnabled'); planEnabled = flag && flag.value === '1'; }catch(e){}
-  if(planEnabled){
-    try{
-      const res = await window.storage.list('plan:');
-      if(res && res.keys){
-        for(const k of res.keys){
-          try{ const r = await window.storage.get(k); if(r) plans[k.replace('plan:','')] = JSON.parse(r.value); }catch(e){}
-        }
+  const stored = {};
+  try{
+    const res = await window.storage.list('plan:');
+    if(res && res.keys){
+      for(const k of res.keys){
+        try{ const r = await window.storage.get(k); if(r) stored[k.replace('plan:','')] = JSON.parse(r.value); }catch(e){}
       }
-    }catch(e){}
+    }
+  }catch(e){}
+  const hasStoredPlan = DAY_KEYS.some(d=>stored[d] && Array.isArray(stored[d].blocks) && stored[d].blocks.some(b=>(b.items||[]).length));
+  plansActive = planEnabled || hasStoredPlan;
+  if(plansActive){
+    Object.assign(plans, stored);
+    if(!planEnabled){ try{ await window.storage.set('app:planEnabled','1'); }catch(e){} }
   }
   for(const day of DAY_KEYS){
     // Ohne gespeicherten Trainingsplan startet die App bewusst leer.
@@ -349,7 +380,7 @@ async function loadAll(){
       merged.push(item);
     }));
     plans[day].blocks = [{id:day+'_trainingplan', title:'Trainingsplan'+(plans[day].focus?' '+plans[day].focus:''), items:merged}];
-    try{ await window.storage.set('plan:'+day, JSON.stringify(plans[day]), false); }catch(e){}
+    if(plansActive){ try{ await window.storage.set('plan:'+day, JSON.stringify(plans[day]), false); }catch(e){} }
   }
   try{
     const res = await window.storage.list('log:');
@@ -729,6 +760,10 @@ function renderUebersicht(){
     adhocGruppen[cat].forEach(name=>{ html += uebungKarte(name, 'nur an abweichenden Tagen'); });
     html += `</div>`;
   });
+  const exerciseCount = Object.values(gruppen).reduce((n,g)=>n+Object.keys(g).length,0) + Object.values(adhocGruppen).reduce((n,g)=>n+g.size,0);
+  const sessionCount = Object.values(allLogs).filter(p=>p && (Object.keys(p.entries||{}).length || (p.adhoc||[]).length)).length;
+  const recordedCount = Object.values(allLogs).reduce((n,p)=>n+Object.values(p.entries||{}).filter(e=>e && (e.ist || e.skipped)).length+(p.adhoc||[]).filter(e=>e.ist).length,0);
+  html = `<div class="analytics-head"><div class="analytics-kpi"><strong>${exerciseCount}</strong><span>Übungen im Plan</span></div><div class="analytics-kpi"><strong>${sessionCount}</strong><span>Trainingstage</span></div><div class="analytics-kpi"><strong>${recordedCount}</strong><span>Übungseinträge</span></div></div>` + html;
   ov.innerHTML = html;
   ov.querySelectorAll('.hist-toggle-ov').forEach(el=>{
     el.onclick = ()=>{
@@ -760,22 +795,38 @@ function sammleVerlauf(name){
   return rows;
 }
 
+function chartForExercise(verlauf){
+  const points = verlauf.slice().reverse().map(r=>{
+    const chartText = String(r.ist||'').replace(/\([^)]*\)/g,'');
+    const nums = (chartText.match(/\d+(?:[.,]\d+)?/g)||[]).map(x=>Number(x.replace(',','.'))).filter(Number.isFinite);
+    return nums.length ? Math.max(...nums) : null;
+  }).filter(v=>v!==null);
+  if(points.length<2) return '<div class="chart-empty">Mindestens zwei numerische Einträge für einen Fortschrittsgraphen erforderlich.</div>';
+  const w=520,h=82,pad=8,min=Math.min(...points),max=Math.max(...points),range=max-min||1;
+  const coords=points.map((v,i)=>[pad+i*(w-2*pad)/(points.length-1),h-pad-(v-min)/range*(h-2*pad)]);
+  const line=coords.map(x=>x.join(',')).join(' ');
+  const dots=coords.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.5" fill="#06d6a0"/>`).join('');
+  return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Fortschrittsverlauf"><line x1="${pad}" y1="${h-pad}" x2="${w-pad}" y2="${h-pad}" stroke="#514d40" stroke-width="1"/><polyline points="${line}" fill="none" stroke="#06d6a0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${dots}</svg>`;
+}
 function uebungKarte(name, tage){
   const verlauf = sammleVerlauf(name);
-  // PR: höchste Einzelzahl in einem Satz (über alle Einträge)
   let pr = null;
   verlauf.forEach(r=>{
     const max = prAusSaetzen(r.ist);
     if(max!==null && (pr===null || max>pr.wert || (max===pr.wert && r.date>pr.date))) pr = {wert:max, date:r.date};
   });
-  const prText = pr ? `PR: ${pr.wert} <span class="d">· ${fmtDateHuman(pr.date)}</span>` : `PR: <span class="d">noch keiner</span>`;
+  const prText = pr ? `Bestwert: ${pr.wert} <span class="d">· ${fmtDateHuman(pr.date)}</span>` : `Bestwert: <span class="d">noch keiner</span>`;
+  const values = verlauf.map(r=>prAusSaetzen(r.ist)).filter(v=>v!==null);
+  const trend = values.length>=2 ? (values[0]>values[values.length-1]?'Letzter Wert höher':values[0]<values[values.length-1]?'Letzter Wert niedriger':'Stabil') : 'Noch kein Trend';
   const verlaufHtml = verlauf.length
     ? verlauf.map(r=>`<div class="row"><span class="d">${fmtDateHuman(r.date)}</span><span class="v">${escapeHtml(normalizeSetSeparators(r.ist))}${r.form?` · Form ${r.form}`:''}${r.note?` · ${escapeHtml(r.note)}`:''}${r.hint?` · Hinweis: ${escapeHtml(r.hint)}`:''}</span></div>`).join('')
     : `<div class="row"><span class="v">Noch keine Einträge.</span></div>`;
   return `<div class="ov-card">
     <div class="ov-top"><span class="ov-name">${escapeHtml(name)}</span><span class="ov-days">${escapeHtml(tage)}</span></div>
     <div class="ov-pr">${prText}</div>
-    <button class="hist-toggle hist-toggle-ov" style="margin-top:6px">Verlauf anzeigen</button>
+    <div class="ov-detail"><span>${verlauf.length} Trainingseinträge</span><span>${trend}</span></div>
+    <div class="ov-chart"><div class="ov-chart-head"><span>FORTSCHRITT</span><span>${values.length} Messpunkte</span></div>${chartForExercise(verlauf)}</div>
+    <button class="hist-toggle hist-toggle-ov" style="margin-top:8px">Verlauf anzeigen</button>
     <div class="ov-hist" style="display:none">${verlaufHtml}</div>
   </div>`;
 }
@@ -785,12 +836,66 @@ function setView(v){
   view = v;
   document.getElementById('viewTraining').style.display = v==='training' ? '' : 'none';
   document.getElementById('viewUebersicht').style.display = v==='uebersicht' ? '' : 'none';
+  document.getElementById('viewDaten').style.display = v==='daten' ? '' : 'none';
   document.getElementById('tabTraining').classList.toggle('active', v==='training');
   document.getElementById('tabUebersicht').classList.toggle('active', v==='uebersicht');
+  document.getElementById('tabDaten').classList.toggle('active', v==='daten');
   if(v==='uebersicht') renderUebersicht();
 }
 document.getElementById('tabTraining').onclick = ()=>setView('training');
 document.getElementById('tabUebersicht').onclick = ()=>setView('uebersicht');
+document.getElementById('tabDaten').onclick = ()=>setView('daten');
+// Vollständige Sicherung und Wiederherstellung aller App-Daten
+function downloadJson(filename, data){
+  const blob = new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href=url; a.download=filename; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+document.getElementById('exportAllBtn').onclick = async ()=>{
+  try{
+    // Noch nicht gespeicherte Eingaben des aktuell geöffneten Tages in die Sicherung aufnehmen.
+    if(draftLog && (Object.keys(draftLog.entries||{}).length || (draftLog.adhoc||[]).length || draftLog.note)){ await saveDay(activeDay,draftLog._date||todayISO()); }
+    clearTimeout(saveTimer);
+    if(plansActive){
+      await window.storage.set('app:planEnabled','1');
+      for(const day of DAY_KEYS){ if(plans[day]) await window.storage.set('plan:'+day,JSON.stringify(plans[day])); }
+    }
+    const listed = await window.storage.list('');
+    const data = {};
+    for(const key of listed.keys){ const item=await window.storage.get(key); data[key]=item.value; }
+    const backup={format:'coachmenthics-training-backup',version:1,exportedAt:new Date().toISOString(),data};
+    downloadJson('Trainingsdaten-Sicherung-'+todayISO()+'.json',backup);
+    document.getElementById('backupStatus').textContent=Object.keys(data).length+' Datensätze exportiert.';
+  }catch(e){ alert('Export fehlgeschlagen: '+e.message); }
+};
+const backupInput=document.getElementById('backupInput');
+document.getElementById('importBackupBtn').onclick=()=>backupInput.click();
+backupInput.onchange=async()=>{
+  const file=backupInput.files&&backupInput.files[0]; if(!file)return;
+  try{
+    const backup=JSON.parse(await file.text());
+    if(backup.format!=='coachmenthics-training-backup'||backup.version!==1||!backup.data||typeof backup.data!=='object'||Array.isArray(backup.data)) throw new Error('Keine gültige Trainingsdaten-Sicherung.');
+    for(const [key,value] of Object.entries(backup.data)){ if(!/^(plan:|log:|app:)/.test(key)||typeof value!=='string') throw new Error('Ungültiger Datensatz: '+key); }
+    if(!confirm('Die Sicherung ersetzt alle aktuell gespeicherten App-Daten. Exportiere den aktuellen Stand vorher, falls du ihn behalten möchtest. Fortfahren?')) return;
+    const existing=await window.storage.list('');
+    for(const key of existing.keys) await window.storage.delete(key);
+    for(const [key,value] of Object.entries(backup.data)){ await window.storage.set(key,value); }
+    if(Object.keys(backup.data).some(k=>k.startsWith('plan:'))) await window.storage.set('app:planEnabled','1');
+    showToast('Sicherung importiert ✓'); location.reload();
+  }catch(e){ alert('Import fehlgeschlagen: '+e.message); }
+  finally{backupInput.value='';}
+};
+document.getElementById('resetAllBtn').onclick=async()=>{
+  const typed=prompt('Zum endgültigen Zurücksetzen bitte RESET eingeben. Vorher eine Sicherung exportieren, wenn du deine Daten behalten möchtest.');
+  if(typed!=='RESET') return;
+  try{
+    const existing=await window.storage.list('');
+    for(const key of existing.keys) await window.storage.delete(key);
+    showToast('App zurückgesetzt'); location.reload();
+  }catch(e){alert('Zurücksetzen fehlgeschlagen: '+e.message);}
+};
+
 const uploadInput = document.getElementById('planUploadInput');
 document.getElementById('importSampleBtn').onclick = ()=> uploadInput.click();
 uploadInput.onchange = async ()=>{
@@ -822,6 +927,7 @@ uploadInput.onchange = async ()=>{
       await window.storage.set('plan:'+day,JSON.stringify(plans[day]));
     }
     await window.storage.set('app:planEnabled','1');
+    plansActive = true;
     loadDraft(activeDay,draftLog._date||todayISO());
     renderNav(); renderDay(); renderUebersicht(); renderStats();
     showToast('Trainingsplan importiert ✓');
