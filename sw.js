@@ -1,5 +1,5 @@
-const CACHE = "logbuch-v4";
-const DATEIEN = ["index.html", "manifest.json", "icon.png"];
+const CACHE = "logbuch-v5";
+const DATEIEN = ["Trainingsplan_App_08_2026.html", "manifest.json", "icon.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(DATEIEN)));
