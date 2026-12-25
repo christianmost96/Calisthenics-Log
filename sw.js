@@ -1,4 +1,4 @@
-const CACHE = "logbuch-v5";
+const CACHE = "logbuch-v6";
 const DATEIEN = ["index.html", "manifest.json", "icon.png"];
 
 self.addEventListener("install", (e) => {
