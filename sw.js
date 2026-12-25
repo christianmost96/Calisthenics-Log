@@ -1,4 +1,4 @@
-const CACHE = "Calisthenics-Log_v2";
+const CACHE = "Calisthenics-Log_v3";
 const DATEIEN = ["index.html", "manifest.json", "icon.png"];
 
 self.addEventListener("install", (e) => {
