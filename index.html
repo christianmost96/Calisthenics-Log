@@ -34,7 +34,10 @@
   nav.days::-webkit-scrollbar{display:none;}
   .day-tab{font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:600; padding:9px 14px; border-radius:3px;
     border:1px solid var(--line); background:var(--surface); color:var(--chalk-dim); cursor:pointer; white-space:nowrap; transition:.15s ease; position:relative;}
-  .day-tab .sub{display:block; font-family:'Inter',sans-serif; font-weight:400; font-size:10px; margin-top:2px; opacity:.75;}
+  .day-tab .sub{display:block; font-family:'Inter',sans-serif; font-weight:400; font-size:10px; line-height:1.15; margin-top:3px; opacity:.8; white-space:normal;}
+  .day-tab .sub .date-line{display:block;}
+  nav.days{align-items:stretch;}
+  .day-tab{min-width:58px; text-align:center; padding:8px 10px;}
   .day-tab:hover{border-color:var(--orange-dim); color:var(--chalk);}
   .day-tab.active{background:var(--orange); border-color:var(--orange); color:#171310;}
   .day-tab .dot{position:absolute; top:6px; right:6px; width:6px; height:6px; border-radius:50%; background:var(--teal);
@@ -177,7 +180,7 @@
 <div class="tabs">
   <button class="tab active" id="tabTraining">Training</button>
   <button class="tab" id="tabUebersicht">Übersicht</button>
-  <button class="tab" id="importSampleBtn" title="Den vorbereiteten Beispieldatensatz übernehmen">Beispieldatensatz importieren</button>
+  <button class="tab" id="importSampleBtn" title="Trainingsplan-Datei hochladen">Trainingsplan hochladen</button><input type="file" id="planUploadInput" accept=".json,application/json" hidden>
 </div>
 
 <div id="viewTraining">
@@ -380,7 +383,10 @@ function renderNav(){
     const date = dateForDayInWeek(day, referenceDate);
     const existing = getEntry(day, date);
     btn.className = 'day-tab' + (day===activeDay?' active':'') + (existing?' done':'') + (existing&&existing.deviated?' deviated':'');
-    btn.innerHTML = `${DAY_LABELS[day].slice(0,2).toUpperCase()}<span class="sub">${fmtDateHuman(date).replace(/^\w+\s*/, '')}</span><span class="dot"></span>`;
+    const d = new Date(date+'T12:00:00');
+    const dateLine = d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'});
+    const yearLine = d.toLocaleDateString('de-DE',{year:'numeric'});
+    btn.innerHTML = `${DAY_LABELS[day].slice(0,2).toUpperCase()}<span class="sub"><span class="date-line">${dateLine}</span><span class="date-line">${yearLine}</span></span><span class="dot"></span>`;
     btn.onclick = ()=>{ activeDay = day; loadDraft(day, date); renderNav(); renderDay(); };
     nav.appendChild(btn);
   });
@@ -534,8 +540,8 @@ function attachHandlers(day){
 
   const dateInput = document.getElementById('dateInput');
   const weekInput = document.getElementById('weekInput');
-  if(dateInput) dateInput.onchange = ()=>{ loadDraft(day, dateInput.value); renderNav(); renderDay(); };
-  if(weekInput) weekInput.onchange = ()=>{ const monday=mondayFromWeek(weekInput.value); const selectedDate=datePlusDays(monday,DAY_KEYS.indexOf(day)); loadDraft(day,selectedDate); renderNav(); renderDay(); };
+  if(dateInput) dateInput.onchange = ()=>{ const chosen=dateInput.value; if(!chosen) return; const weekday=(new Date(chosen+'T12:00:00').getDay()+6)%7; activeDay=DAY_KEYS[weekday]; loadDraft(activeDay, chosen); renderNav(); renderDay(); };
+  if(weekInput) weekInput.onchange = ()=>{ const monday=mondayFromWeek(weekInput.value); const selectedDate=datePlusDays(monday,DAY_KEYS.indexOf(activeDay)); loadDraft(activeDay,selectedDate); renderNav(); renderDay(); };
   const prevDates = document.getElementById('prevDates');
   if(prevDates) prevDates.onchange = ()=>{ if(prevDates.value){ loadDraft(day, prevDates.value); renderNav(); renderDay(); } };
 
@@ -785,25 +791,42 @@ function setView(v){
 }
 document.getElementById('tabTraining').onclick = ()=>setView('training');
 document.getElementById('tabUebersicht').onclick = ()=>setView('uebersicht');
-document.getElementById('importSampleBtn').onclick = async ()=>{
-  const hasExercises = DAY_KEYS.some(day=>plans[day] && plans[day].blocks.some(b=>(b.items||[]).length));
-  const message = hasExercises
-    ? 'Der Beispieldatensatz ersetzt die aktuell vorhandenen Übungen in allen Wochentagen. Bereits gespeicherte Trainingsverläufe bleiben erhalten. Möchtest du fortfahren?'
-    : 'Den vorbereiteten Beispieldatensatz in den Trainingsplan importieren?';
-  if(!window.confirm(message)) return;
-  DAY_KEYS.forEach(day=>{
-    const source = JSON.parse(JSON.stringify(DEFAULT_PLAN[day]));
-    const items = [];
-    (source.blocks||[]).forEach(block=>(block.items||[]).forEach(item=>{
-      if(!item.category) item.category=categoryFromBlock(block.title);
-      items.push(item);
-    }));
-    plans[day] = {focus:source.focus||'', minutes:source.minutes||0, blocks:[{id:day+'_trainingplan',title:'Trainingsplan'+(source.focus?' '+source.focus:''),items}]};
-  });
-  await Promise.all(DAY_KEYS.map(day=>window.storage.set('plan:'+day,JSON.stringify(plans[day]))));
-  await window.storage.set('app:planEnabled','1');
-  loadDraft(activeDay, draftLog._date||todayISO());
-  renderNav(); renderDay(); renderUebersicht(); showToast('Beispieldatensatz importiert ✓');
+const uploadInput = document.getElementById('planUploadInput');
+document.getElementById('importSampleBtn').onclick = ()=> uploadInput.click();
+uploadInput.onchange = async ()=>{
+  const file = uploadInput.files && uploadInput.files[0];
+  if(!file) return;
+  try{
+    const parsed = JSON.parse(await file.text());
+    const sourcePlan = parsed.days || parsed.plan || parsed;
+    if(!sourcePlan || !DAY_KEYS.some(day=>Array.isArray(sourcePlan[day]?.blocks) || Array.isArray(sourcePlan[day]?.items))){
+      throw new Error('Die Datei enthält keinen gültigen Trainingsplan für Mo bis So.');
+    }
+    const hasExercises = DAY_KEYS.some(day=>plans[day] && plans[day].blocks.some(b=>(b.items||[]).length));
+    const message = hasExercises
+      ? 'Der hochgeladene Datensatz ersetzt die aktuell vorhandenen Übungen an den enthaltenen Wochentagen. Bereits gespeicherte Trainingsverläufe bleiben erhalten. Möchtest du fortfahren?'
+      : 'Möchtest du den hochgeladenen Trainingsplan importieren?';
+    if(!window.confirm(message)){ uploadInput.value=''; return; }
+    for(const day of DAY_KEYS){
+      const src=sourcePlan[day];
+      if(!src) continue;
+      const items=[];
+      if(Array.isArray(src.blocks)) src.blocks.forEach(block=>(block.items||[]).forEach(item=>{
+        const copy={...item};
+        if(!copy.category) copy.category=categoryFromBlock(block.title);
+        if(!copy.id) copy.id=uid();
+        items.push(copy);
+      }));
+      else if(Array.isArray(src.items)) src.items.forEach(item=>items.push({...item,id:item.id||uid(),category:item.category||'Kraft'}));
+      plans[day]={focus:src.focus||'',minutes:Number(src.minutes)||0,blocks:[{id:day+'_trainingplan',title:'Trainingsplan'+(src.focus?' '+src.focus:''),items}]};
+      await window.storage.set('plan:'+day,JSON.stringify(plans[day]));
+    }
+    await window.storage.set('app:planEnabled','1');
+    loadDraft(activeDay,draftLog._date||todayISO());
+    renderNav(); renderDay(); renderUebersicht(); renderStats();
+    showToast('Trainingsplan importiert ✓');
+  }catch(err){ alert('Import fehlgeschlagen: '+err.message); }
+  finally{ uploadInput.value=''; }
 };
 
 (async function init(){
