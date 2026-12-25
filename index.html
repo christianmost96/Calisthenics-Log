@@ -198,6 +198,94 @@
   .data-actions button.danger{border-color:var(--danger);color:var(--danger);}
   .data-status{font:11px 'JetBrains Mono',monospace;color:var(--teal);margin-top:10px;min-height:14px;}
   footer{text-align:center; padding:26px 20px 10px; font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--chalk-dim);}
+
+  .menu-bar{position:sticky; top:0; z-index:40; background:var(--bg); padding:8px 0; margin-bottom:6px;}
+  .menu-toggle{font:13px 'JetBrains Mono',monospace; padding:9px 14px; border-radius:4px; border:1px solid var(--line); background:var(--surface); color:var(--chalk); cursor:pointer;}
+  .menu-dropdown{position:absolute; top:100%; left:0; min-width:220px; background:var(--surface); border:1px solid var(--line); border-radius:6px; display:flex; flex-direction:column; z-index:60; box-shadow:0 8px 24px rgba(0,0,0,.35);}
+  .menu-dropdown[hidden]{display:none;}
+  .menu-dropdown .tab{text-align:left; border:none; border-bottom:1px solid var(--line); border-radius:0; background:transparent;}
+  .menu-dropdown .tab:last-child{border-bottom:none;}
+  .menu-dropdown .tab.active{background:var(--orange); color:#252525;}
+  .block-title-label{font:11px 'JetBrains Mono',monospace; letter-spacing:.14em; text-transform:uppercase; color:var(--orange); flex:1;}
+  .block-title-label.muted{color:var(--chalk-dim);}
+  .adhoc-hint{font:11px 'Inter',sans-serif; color:var(--chalk-dim); margin:0 14px 8px;}
+  .empty-note{padding:10px 14px; color:var(--chalk-dim); font:12px 'JetBrains Mono',monospace;}
+  .ex-head{display:flex; gap:8px; align-items:center;}
+  .skip-toggle{flex:0 0 auto; background:none; border:none; padding:2px; color:#e15353; opacity:.4; cursor:pointer; line-height:0;}
+  .skip-toggle.on{opacity:1;}
+  .exercise.not-trained{opacity:.42; filter:grayscale(.85);}
+  .exercise.not-trained .ex-head input{text-decoration:line-through;}
+  .ex-head input.ex-name,.ex-head input.adhoc-name{flex:1; min-width:0; font-weight:700; font-size:16px; background:var(--surface-2); border:1px solid var(--line); color:var(--chalk); border-radius:4px; padding:8px 10px;}
+  .ex-plan{display:flex; flex-wrap:wrap; gap:8px; align-items:flex-end; padding:8px; border:1px dashed var(--line); border-radius:6px;}
+  .ex-plan .fl-wide{flex:1 1 160px;}
+  .fl{display:flex; flex-direction:column; gap:3px; font:10px 'JetBrains Mono',monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--chalk-dim);}
+  .fl input,.fl select{font:12px 'JetBrains Mono',monospace; background:var(--surface-2); border:1px solid var(--line); color:var(--chalk); border-radius:4px; padding:6px 8px; text-transform:none; letter-spacing:0; min-width:90px;}
+  .ex-log{background:var(--surface-2); border-radius:6px; padding:10px; display:grid; gap:8px;}
+  .log-title{font:10px 'JetBrains Mono',monospace; letter-spacing:.14em; text-transform:uppercase; color:var(--teal);}
+  .set-row{display:grid; grid-template-columns:62px 1fr 1fr; gap:6px; align-items:center;}
+  .set-row .set-label{font:11px 'JetBrains Mono',monospace; color:var(--chalk-dim);}
+  .ex-log .ex-log-row{display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;}
+  .integrated-badge{font:11px 'JetBrains Mono',monospace; color:var(--teal); align-self:flex-end; padding-bottom:6px;}
+  .integrated-badge.pending{color:var(--chalk-dim);}
+
+  .legend{display:flex; gap:12px; flex-wrap:wrap; margin:10px 0 14px;}
+  .legend span{display:flex; align-items:center; gap:6px; font:11px 'JetBrains Mono',monospace; color:var(--chalk-dim);}
+  .legend i{width:10px; height:10px; border-radius:2px; background:var(--c);}
+  .ov-section{font:12px 'JetBrains Mono',monospace; letter-spacing:.14em; text-transform:uppercase; color:var(--chalk-dim); margin:18px 0 8px;}
+  .week-scroll{overflow-x:auto; margin-bottom:6px; padding-bottom:4px;}
+  .week-cal{display:grid; grid-template-columns:repeat(7,minmax(128px,1fr)); gap:6px; min-width:900px;}
+  .wk-day{background:var(--surface); border:1px solid var(--line); border-radius:6px; padding:8px;}
+  .wk-day.today{border-color:var(--orange);}
+  .wk-day h4{font:12px 'JetBrains Mono',monospace; color:var(--orange); margin:0 0 4px;}
+  .wk-focus{font-size:11px; color:var(--chalk-dim); margin-bottom:4px;}
+  .wk-empty{font-size:11px; color:var(--chalk-dim); font-style:italic;}
+  .wk-goal{font:9.5px 'JetBrains Mono',monospace; letter-spacing:.1em; text-transform:uppercase; color:var(--chalk-dim); margin:8px 0 3px;}
+  .chip{display:block; font-size:12px; padding:4px 6px; margin:3px 0; border-radius:4px; color:var(--chalk); background:color-mix(in srgb, var(--c) 20%, transparent); border-left:3px solid var(--c);}
+  .chip small{color:var(--chalk-dim); font-size:11px;}
+  .mg{margin-top:16px;}
+  .mg-head{cursor:pointer; font:12px 'JetBrains Mono',monospace; letter-spacing:.14em; text-transform:uppercase; color:var(--c); border-left:4px solid var(--c); padding:6px 8px; margin:0 0 8px;}
+  .goal-det{margin:6px 0 6px 10px;}
+  .goal-det > summary{cursor:pointer;}
+  .goal-head{font:11px 'JetBrains Mono',monospace; letter-spacing:.1em; text-transform:uppercase; color:var(--chalk-dim); margin:8px 0; padding:4px 0;}
+
+  .integrate-check{display:flex; gap:8px; align-items:center; flex:1 1 100%; font:12px 'Inter',sans-serif; color:var(--chalk); cursor:pointer;}
+  .integrate-check input{accent-color:var(--orange); width:16px; height:16px;}
+  .bm-wrap{background:var(--surface); border:1px solid var(--line); border-radius:7px; padding:12px; display:grid; justify-items:center; gap:10px;}
+  .bm-views{display:flex; gap:6px;}
+  .bm-view,.bm-btn{font:12px 'JetBrains Mono',monospace; padding:7px 12px; border-radius:4px; border:1px solid var(--line); background:var(--surface-2); color:var(--chalk-dim); cursor:pointer;}
+  .bm-view.sel{background:var(--orange); color:#252525; border-color:var(--orange);}
+  .bm-btn{border-color:var(--c); color:var(--chalk);}
+  .bm-btn.sel{background:var(--c); color:#252525;}
+  .bm-svg{width:180px; height:auto; max-width:100%;}
+  .bm-outline{fill:#4a4a4a; stroke:#5e5e5e; stroke-width:1;}
+  .bm-btn small{color:var(--chalk-dim); font-size:10px; margin-left:4px;}
+  .bm-region path{fill:color-mix(in srgb, var(--c) 30%, transparent); stroke:var(--c); stroke-width:1.5; cursor:pointer; transition:.15s;}
+  .bm-region:hover path{fill:color-mix(in srgb, var(--c) 55%, transparent);}
+  .bm-region.sel path{fill:var(--c);}
+  .bm-buttons{display:flex; gap:6px; flex-wrap:wrap; justify-content:center;}
+  .prog{background:var(--surface); border:1px solid var(--line); border-left:4px solid var(--c); border-radius:7px; padding:12px 14px; margin:12px 0;}
+  .prog summary{cursor:pointer; font:12px 'JetBrains Mono',monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--c);}
+  .prog-kpis{display:flex; gap:16px; flex-wrap:wrap; margin:10px 0; font-size:13px; color:var(--chalk-dim);}
+  .prog-kpis strong{color:var(--chalk); font-size:16px; margin-right:4px;}
+  .prog-table{width:100%; border-collapse:collapse; font-size:12px;}
+  .prog-table th{text-align:left; font:10px 'JetBrains Mono',monospace; color:var(--chalk-dim); font-weight:600; padding:6px 4px; border-bottom:1px solid var(--line);}
+  .prog-table td{padding:7px 4px; border-bottom:1px solid var(--line); color:var(--chalk);}
+  .up{color:#6fcf97; font-weight:700;}
+  .down{color:#e15353; font-weight:700;}
+  .ov-hint{font-size:12px; color:var(--chalk-dim); margin:8px 0;}
+
+  .ex-row{cursor:pointer;}
+  .ex-row:hover td{background:rgba(255,255,255,.04);}
+  .ex-row.sel td{background:color-mix(in srgb, var(--orange) 14%, transparent);}
+  .ex-row td:first-child{font-weight:600;}
+  .goal-block{margin:6px 0 14px;}
+  .goal-block .goal-head{margin:10px 0 4px;}
+  .ex-detail{background:var(--surface); border:1px solid var(--line); border-left:4px solid var(--c); border-radius:7px; padding:14px; margin:14px 0;}
+  .ex-detail-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;}
+  .ex-detail-title{font:600 18px 'Inter',sans-serif; color:var(--chalk);}
+  .ex-close{background:none; border:1px solid var(--line); color:var(--chalk-dim); width:28px; height:28px; border-radius:4px; cursor:pointer; font-size:16px;}
+  .ex-meta{display:flex; gap:12px; flex-wrap:wrap; font:12px 'JetBrains Mono',monospace; color:var(--chalk-dim); margin-bottom:10px;}
+  .ex-meta b{color:var(--chalk); font-weight:600; margin-right:4px;}
 </style>
 </head>
 <body>
@@ -213,11 +301,13 @@
   </div>
 </header>
 
-<div class="tabs">
-  <button class="tab active" id="tabTraining">Training</button>
-  <button class="tab" id="tabUebersicht">Übersicht</button>
-  <button class="tab" id="tabDaten">Daten</button>
-  <button class="tab" id="importSampleBtn" title="Trainingsplan-Datei hochladen">Lade deinen Trainingsplan hoch</button><input type="file" id="planUploadInput" accept=".json,application/json" hidden>
+<div class="menu-bar">
+  <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="menuDropdown">☰ <span id="menuCurrent">Training</span></button>
+  <nav class="menu-dropdown" id="menuDropdown" hidden>
+    <button class="tab active" id="tabTraining">Training</button>
+    <button class="tab" id="tabUebersicht">Übersicht</button>
+    <button class="tab" id="tabDaten">Daten</button>
+  </nav>
 </div>
 
 
@@ -229,6 +319,7 @@
   <main id="ov"></main>
 </div>
 <div id="viewDaten" style="display:none">
+<div class="data-panel"><h3>Trainingsplan</h3><p>Hast du einen fertigen Plan von mir? Lade ihn hier hoch und starte direkt mit dem Tagebuch.</p><div class="data-actions"><button class="primary" id="importSampleBtn" title="Trainingsplan-Datei hochladen">Lade deinen Trainingsplan hoch</button><input type="file" id="planUploadInput" accept=".json,application/json" hidden></div></div>
 <div class="promo-card">
   <p class="promo-eyebrow">CoachMthenics · Digital Online Coaching</p>
   <h2 class="promo-title">Dein Ziel. Mein Plan. Dein Coaching.</h2>
@@ -285,13 +376,36 @@
 </script>
 <script>
 const DAY_KEYS = ["mo","di","mi","do","fr","sa","so"];
-const CATEGORIES = ['Skill','Kraft','Kraft-Ausdauer','Hypertrophie','Body','Core'];
-function categoryFromBlock(title){ const t=(title||'').toLowerCase(); if(t.includes('skill')) return 'Skill'; if(t.includes('kraft-ausdauer')) return 'Kraft-Ausdauer'; if(t.includes('hypertrophie')||t.includes('erscheinungsbild')) return 'Hypertrophie'; if(t==='body') return 'Body'; if(t.includes('core')) return 'Core'; return 'Kraft'; }
+const CATEGORIES = ['Skill','Kraft','Kraft-Ausdauer','Hypertrophie','Ausdauer','Mobilität'];
+function normGoal(c){ if(CATEGORIES.includes(c)) return c; if(c==='Body') return 'Hypertrophie'; if(c==='Core') return 'Kraft'; return 'Kraft'; }
+const FORM_LABELS = {10:'Perfekte Ausführung',9:'Sehr sauber',8:'Sauber',7:'Gut',6:'Kleine Fehler',5:'Mittel',4:'Deutliche Fehler',3:'Schwach',2:'Sehr schwach',1:'Kaum ausführbar',0:'Ich weiß nicht, wie die Übung geht'};
+function formOptions(sel){ return '<option value="">–</option>' + [10,9,8,7,6,5,4,3,2,1,0].map(n=>`<option value="${n}" ${String(sel)===String(n)?'selected':''}>${n} – ${FORM_LABELS[n]}</option>`).join(''); }
+function categoryFromBlock(title){
+  const t=(title||'').toLowerCase();
+  if(t.includes('skill')) return 'Skill';
+  if(t.includes('kraft-ausdauer')) return 'Kraft-Ausdauer';
+  if(t.includes('hypertrophie')||t.includes('erscheinungsbild')||t==='body') return 'Hypertrophie';
+  if(t.includes('mobil')) return 'Mobilität';
+  if(t.includes('ausdauer')) return 'Ausdauer';
+  return 'Kraft';
+}
 const MODES = {
-  sets:      {label:'Sätze × Wdh', ph:'z. B. 8 / 8 / 6', hint:'Wdh. pro Satz, getrennt mit „/“ (Zeiten in s, z. B. 20s / 15s)'},
+  sets:      {label:'Sätze × Wdh', ph:'Anzahl / Haltedauer', hint:'Wdh. pro Satz, getrennt mit „/“ (Zeiten in s, z. B. 20s / 15s)'},
   endurance: {label:'Endurance',   ph:'z. B. 25 min / 10 Runden', hint:'Dauer oder Runden/Distanz, z. B. 25 min oder 10 Runden'},
   skill:     {label:'Skill',       ph:'z. B. 20s / 15s / 12s', hint:'Haltezeit oder Erfolge pro Versuch, z. B. 20s / 15s / 12s'}
 };
+const MUSCLE_COLOR = {Push:'#ef4444', Pull:'#3b82f6', Leg:'#a855f7', Core:'#facc15', Sonstige:'#9ca3af'};
+const MUSCLE_ORDER = ['Push','Pull','Leg','Core','Sonstige'];
+function guessMuscle(name){
+  const n=(name||'').toLowerCase();
+  if(/pull|klimmzug|muscle|row|front lever|bizeps|curl|chin|rudern/.test(n)) return 'Pull';
+  if(/push|liegest|dip|handstand|hspu|triceps|drücken|press/.test(n)) return 'Push';
+  if(/leg|pistol|wall|squat|calf|wade|joggen|lauf|rad|wandern|bein|lunge|ausfall|sprint/.test(n)) return 'Leg';
+  if(/core|hollow|dragon|toes|russian|lower|plank|bauch|knee|sit/.test(n)) return 'Core';
+  return 'Sonstige';
+}
+function muscleOf(item){ return (item && item.muscle) || guessMuscle(item && item.name); }
+function muscleOptions(sel){ return MUSCLE_ORDER.map(m=>`<option value="${m}" ${sel===m?'selected':''}>${m}</option>`).join(''); }
 const DAY_LABELS = {mo:"Montag", di:"Dienstag", mi:"Mittwoch", do:"Donnerstag", fr:"Freitag", sa:"Samstag", so:"Sonntag"};
 
 function uid(){ return 'id_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2,7); }
@@ -363,6 +477,7 @@ const WHATSAPP_TEXT = 'Hi Christian, ich nutze das Calisthenics Trainingstagebuc
   if(wa && WHATSAPP_NUMBER){ wa.href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(WHATSAPP_TEXT); wa.hidden = false; }
 })();
 let plans = {};
+let plansActive = false;
 let allLogs = {};
 let draftLog = {};
 let activeDay = DAY_KEYS[(new Date().getDay()+6)%7];
@@ -391,15 +506,20 @@ async function loadAll(){
   // Plan-Daten erst anzeigen, wenn der Nutzer einen Datensatz ausdrücklich importiert/aktiviert hat.
   let planEnabled = false;
   try{ const flag = await window.storage.get('app:planEnabled'); planEnabled = flag && flag.value === '1'; }catch(e){}
-  if(planEnabled){
-    try{
-      const res = await window.storage.list('plan:');
-      if(res && res.keys){
-        for(const k of res.keys){
-          try{ const r = await window.storage.get(k); if(r) plans[k.replace('plan:','')] = JSON.parse(r.value); }catch(e){}
-        }
+  const stored = {};
+  try{
+    const res = await window.storage.list('plan:');
+    if(res && res.keys){
+      for(const k of res.keys){
+        try{ const r = await window.storage.get(k); if(r) stored[k.replace('plan:','')] = JSON.parse(r.value); }catch(e){}
       }
-    }catch(e){}
+    }
+  }catch(e){}
+  const hasStoredPlan = DAY_KEYS.some(d=>stored[d] && Array.isArray(stored[d].blocks) && stored[d].blocks.some(b=>(b.items||[]).length));
+  plansActive = planEnabled || hasStoredPlan;
+  if(plansActive){
+    Object.assign(plans, stored);
+    if(!planEnabled){ try{ await window.storage.set('app:planEnabled','1'); }catch(e){} }
   }
   for(const day of DAY_KEYS){
     // Ohne gespeicherten Trainingsplan startet die App bewusst leer.
@@ -407,11 +527,11 @@ async function loadAll(){
     const oldBlocks = Array.isArray(plans[day].blocks) ? plans[day].blocks : [];
     const merged = [];
     oldBlocks.forEach(b => (b.items||[]).forEach(item => {
-      if(!item.category) item.category = categoryFromBlock(b.title);
+      item.category = normGoal(item.category || categoryFromBlock(b.title));
       merged.push(item);
     }));
     plans[day].blocks = [{id:day+'_trainingplan', title:'Trainingsplan'+(plans[day].focus?' '+plans[day].focus:''), items:merged}];
-    try{ await window.storage.set('plan:'+day, JSON.stringify(plans[day]), false); }catch(e){}
+    if(plansActive){ try{ await window.storage.set('plan:'+day, JSON.stringify(plans[day]), false); }catch(e){} }
   }
   try{
     const res = await window.storage.list('log:');
@@ -427,13 +547,17 @@ function getEntry(day, date){ return allLogs[`log:${day}|${date}`] || null; }
 
 function loadDraft(day, date){
   const existing = getEntry(day, date);
+  const adhocRows = existing && existing.adhoc ? JSON.parse(JSON.stringify(existing.adhoc)) : [];
   draftLog = {
     _day: day, _date: date,
     entries: existing && existing.entries ? JSON.parse(JSON.stringify(existing.entries)) : {},
-    adhoc: existing && existing.adhoc ? JSON.parse(JSON.stringify(existing.adhoc)) : [],
+    adhoc: adhocRows,
     note: existing ? (existing.note || '') : '',
     deviated: existing ? !!existing.deviated : false
   };
+  draftLog.adhoc.forEach(row=>{
+    draftLog.entries[row.id] = {sets: setsFor(row), form: row.form||'', note: row.note||'', skipped: !!row.skipped};
+  });
 }
 
 function renderNav(){
@@ -461,6 +585,141 @@ function debounceSavePlan(day){
   }, 400);
 }
 
+const SKIP_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.5"/><line x1="5.5" y1="18.5" x2="18.5" y2="5.5" stroke="currentColor" stroke-width="2.5"/></svg>';
+function modeOptions(sel){ return Object.keys(MODES).map(k=>`<option value="${k}" ${(sel||'sets')===k?'selected':''}>${MODES[k].label}</option>`).join(''); }
+function renderSetsEditor(id, saved, mode){
+  const m = MODES[mode||'sets'] || MODES.sets;
+  return `<div class="sets-editor" data-item="${id}">${setsFor(saved).map((set,si)=>`<div class="set-row"><span class="set-label">Satz ${si+1}</span><input class="set-reps" data-item="${id}" data-set="${si}" inputmode="decimal" placeholder="${m.ph}" value="${escapeHtml(set.reps)}" aria-label="Satz ${si+1}"><input class="set-hint" data-item="${id}" data-set="${si}" placeholder="Hinweis (optional)" value="${escapeHtml(set.hint)}"></div>`).join('')}</div>
+    <div class="set-add-row"><button type="button" class="add-set-btn" data-item="${id}">+ Weitere Zeile</button></div>`;
+}
+function renderLogSection(id, saved, mode){
+  return `<div class="ex-log">
+    <div class="log-title">Dein Training</div>
+    ${renderSetsEditor(id, saved, mode)}
+    <div class="ex-log-row">
+      <label class="fl">Form<select class="form-note" data-item="${id}">${formOptions(saved.form)}</select></label></div>
+    <input type="text" class="ex-notes" data-item="${id}" placeholder="Notiz zu diesem Training (optional)" value="${escapeHtml(saved.note||'')}">
+  </div>`;
+}
+function renderPlanCard(block, item, idx, count, day, date){
+  const saved = draftLog.entries[item.id] || {};
+  const cat = normGoal(item.category || categoryFromBlock(block.title));
+  return `<div class="exercise${saved.skipped?' not-trained':''}" data-item="${item.id}" data-block="${block.id}">
+    <div class="ex-head">
+      <button type="button" class="skip-toggle${saved.skipped?' on':''}" data-item="${item.id}" title="Nicht trainiert" aria-pressed="${saved.skipped?'true':'false'}">${SKIP_ICON}</button>
+      <input class="ex-name" data-item="${item.id}" value="${escapeHtml(item.name)}" placeholder="Übungsname" aria-label="Übungsname">
+      <span class="exercise-order"><button class="move-btn move-up-btn" data-item="${item.id}" data-block="${block.id}" title="Nach oben" ${idx===0?'disabled':''}>↑</button><button class="move-btn move-down-btn" data-item="${item.id}" data-block="${block.id}" title="Nach unten" ${idx===count-1?'disabled':''}>↓</button></span>
+      <button class="icon-btn del-item-btn" data-item="${item.id}" data-block="${block.id}" title="Übung entfernen">×</button>
+    </div>
+    <div class="ex-plan">
+      <label class="fl">Soll<input class="ex-target" data-item="${item.id}" value="${escapeHtml(item.target)}" placeholder="z. B. 3 × 8"></label>
+      <label class="fl">Modus<select class="ex-mode" data-item="${item.id}">${modeOptions(item.mode)}</select></label>
+      <label class="fl">Muskelgruppe<select class="ex-muscle" data-item="${item.id}">${muscleOptions(muscleOf(item))}</select></label>
+      <label class="fl">Ziel<select class="ex-category" data-item="${item.id}">${CATEGORIES.map(c=>`<option value="${c}" ${cat===c?'selected':''}>${c}</option>`).join('')}</select></label>
+      <label class="fl fl-wide">Hinweis<input class="ex-hint" data-item="${item.id}" value="${escapeHtml(item.hint||'')}" placeholder="optional"></label>
+    </div>
+    ${renderLogSection(item.id, saved, item.mode)}
+    <button class="hist-toggle" data-item="${item.id}">Verlauf anzeigen</button>
+    <div class="history-panel" data-item="${item.id}">${renderHistoryRows(day, item.id, date)}</div>
+  </div>`;
+}
+function renderAdhocCard(row, idx){
+  const saved = draftLog.entries[row.id] || {};
+  const status = row.integrated
+    ? `<span class="integrated-badge">im Plan übernommen${row.integratedWeek?` (${escapeHtml(row.integratedWeek)})`:''}</span>`
+    : `<label class="integrate-check"><input type="checkbox" class="adhoc-integrate" data-idx="${idx}" ${row.integrate?'checked':''}> Ab der kommenden Woche in den Trainingsplan übernehmen</label>`;
+  return `<div class="exercise${saved.skipped?' not-trained':''}" data-item="${row.id}">
+    <div class="ex-head">
+      <button type="button" class="skip-toggle${saved.skipped?' on':''}" data-item="${row.id}" title="Nicht trainiert" aria-pressed="${saved.skipped?'true':'false'}">${SKIP_ICON}</button>
+      <input class="adhoc-name" data-idx="${idx}" value="${escapeHtml(row.name||'')}" placeholder="Name der Übung" aria-label="Name der Abweichung">
+      <button class="icon-btn del-adhoc-btn adhoc-row-remove" data-idx="${idx}" title="Entfernen">×</button>
+    </div>
+    <div class="ex-plan">
+      <label class="fl">Modus<select class="adhoc-mode" data-idx="${idx}">${modeOptions(row.mode)}</select></label>
+      <label class="fl">Muskelgruppe<select class="adhoc-muscle" data-idx="${idx}">${muscleOptions(row.muscle||guessMuscle(row.name))}</select></label>
+      <label class="fl">Ziel<select class="adhoc-category" data-idx="${idx}">${CATEGORIES.map(c=>`<option value="${c}" ${(row.category||'Kraft')===c?'selected':''}>${c}</option>`).join('')}</select></label>
+      ${status}
+    </div>
+    ${renderLogSection(row.id, saved, row.mode)}
+  </div>`;
+}
+let ovView = 'front';
+let ovSelected = null;
+const BM_OUTLINE = [
+  '<path d="M100 11 C91 11 85 19 85 30 C85 41 91 49 100 49 C109 49 115 41 115 30 C115 19 109 11 100 11 Z"/>',
+  '<path d="M100 49 L92 50 L90 60 Q78 64 66 70 Q58 76 56 88 Q52 112 50 140 Q46 166 42 190 Q40 202 38 212 Q44 218 50 210 Q52 196 56 180 Q60 158 62 140 Q64 120 68 108 Q70 124 74 150 Q74 170 70 182 Q72 220 72 260 Q74 300 76 330 L74 342 L98 342 Q98 330 96 320 Q98 290 98 260 Q98 220 100 186 Z"/>',
+  '<path d="M100 49 L108 50 L110 60 Q122 64 134 70 Q142 76 144 88 Q148 112 150 140 Q154 166 158 190 Q160 202 162 212 Q156 218 150 210 Q148 196 144 180 Q140 158 138 140 Q136 120 132 108 Q130 124 126 150 Q126 170 130 182 Q128 220 128 260 Q126 300 124 330 L126 342 L102 342 Q102 330 104 320 Q102 290 102 260 Q102 220 100 186 Z"/>'
+];
+const BM_VIEWS = {
+  front: [
+    {label:'Schultern', muscle:'Push', paths:['M90 60 Q78 64 66 70 Q58 76 56 88 Q60 100 68 100 Q74 90 80 82 Q88 72 90 60 Z', 'M110 60 Q122 64 134 70 Q142 76 144 88 Q140 100 132 100 Q126 90 120 82 Q112 72 110 60 Z']},
+    {label:'Brust', muscle:'Push', paths:['M98 70 L98 118 Q84 124 72 114 Q76 100 80 90 Q88 76 96 68 Z', 'M102 70 L102 118 Q116 124 128 114 Q124 100 120 90 Q112 76 104 68 Z']},
+    {label:'Bizeps', muscle:'Pull', paths:['M60 96 Q68 104 68 118 Q66 130 62 140 Q56 142 52 132 Q50 116 52 104 Q55 98 60 96 Z', 'M140 96 Q132 104 132 118 Q134 130 138 140 Q144 142 148 132 Q150 116 148 104 Q145 98 140 96 Z']},
+    {label:'Core', muscle:'Core', paths:['M84 124 Q92 128 98 126 L98 144 Q90 146 84 142 Z', 'M116 124 Q108 128 102 126 L102 144 Q110 146 116 142 Z', 'M84 148 Q92 150 98 148 L98 170 Q90 172 84 168 Z', 'M116 148 Q108 150 102 148 L102 170 Q110 172 116 168 Z']},
+    {label:'Beine', muscle:'Leg', paths:['M72 188 Q86 190 98 194 L98 262 Q88 268 74 260 Q70 226 72 188 Z', 'M128 188 Q114 190 102 194 L102 262 Q112 268 126 260 Q130 226 128 188 Z']}
+  ],
+  back: [
+    {label:'Schulter hinten', muscle:'Pull', paths:['M90 60 Q76 68 64 78 Q58 86 58 96 Q66 98 74 90 Q84 80 90 70 Z', 'M110 60 Q124 68 136 78 Q142 86 142 96 Q134 98 126 90 Q116 80 110 70 Z']},
+    {label:'Rücken', muscle:'Pull', paths:['M98 52 L90 60 Q76 68 70 86 Q70 116 76 140 Q86 150 98 152 Z', 'M102 52 L110 60 Q124 68 130 86 Q130 116 124 140 Q114 150 102 152 Z']},
+    {label:'Trizeps', muscle:'Push', paths:['M60 96 Q68 104 68 118 Q66 130 62 140 Q56 142 52 132 Q50 116 52 104 Q55 98 60 96 Z', 'M140 96 Q132 104 132 118 Q134 130 138 140 Q144 142 148 132 Q150 116 148 104 Q145 98 140 96 Z']},
+    {label:'Beine', muscle:'Leg', paths:['M72 188 Q86 190 98 194 L98 262 Q88 268 74 260 Q70 226 72 188 Z', 'M128 188 Q114 190 102 194 L102 262 Q112 268 126 260 Q130 226 128 188 Z', 'M76 272 Q88 268 96 274 L95 326 Q86 332 78 326 Q74 300 76 272 Z', 'M124 272 Q112 268 104 274 L105 326 Q114 332 122 326 Q126 300 124 272 Z']}
+  ]
+};
+function bodyModelHtml(){
+  const regions = BM_VIEWS[ovView];
+  const svg = `<svg class="bm-svg" viewBox="0 0 200 350" role="group" aria-label="Körpermodell">
+    <g class="bm-outline">${BM_OUTLINE.join('')}</g>
+    ${regions.map(r=>`<g class="bm-region${ovSelected===r.muscle?' sel':''}" data-region="${r.muscle}" style="--c:${MUSCLE_COLOR[r.muscle]}" role="button" tabindex="0" aria-label="${r.label}">${r.paths.map(d=>`<path d="${d}"><title>${r.label}</title></path>`).join('')}</g>`).join('')}
+  </svg>`;
+  const buttons = regions.map(r=>`<button class="bm-btn${ovSelected===r.muscle?' sel':''}" data-region="${r.muscle}" style="--c:${MUSCLE_COLOR[r.muscle]}">${r.label} <small>${r.muscle}</small></button>`).join('');
+  return `<div class="bm-wrap">
+    <div class="bm-views">
+      <button class="bm-view${ovView==='front'?' sel':''}" data-view="front">Vorne</button>
+      <button class="bm-view${ovView==='back'?' sel':''}" data-view="back">Hinten</button>
+    </div>
+    ${svg}
+    <div class="bm-buttons">${buttons}</div>
+  </div>`;
+}
+let ovExercise = null;
+function progressRow(name){
+  const v = sammleVerlauf(name).slice().reverse();
+  const vals = v.map(r=>prAusSaetzen(r.ist)).filter(x=>x!==null);
+  return {sessions:v.length, first: vals.length?vals[0]:null, last: vals.length?vals[vals.length-1]:null,
+          best: vals.length?Math.max(...vals):null, delta: vals.length>=2 ? vals[vals.length-1]-vals[0] : null};
+}
+function exerciseInfo(name){
+  const info = {muscle:'–', goal:'–', target:'', hint:'', days:[]};
+  DAY_KEYS.forEach(day=>plans[day].blocks.forEach(b=>b.items.forEach(i=>{
+    if((i.name||'').trim()!==name) return;
+    if(info.muscle==='–'){ info.muscle = muscleOf(i); info.goal = normGoal(i.category || categoryFromBlock(b.title)); info.target = i.target||''; info.hint = i.hint||''; }
+    info.days.push(day);
+  })));
+  if(info.muscle==='–'){
+    Object.values(allLogs).forEach(p=>(p.adhoc||[]).forEach(r=>{ if(r.name===name && info.muscle==='–'){ info.muscle = r.muscle||guessMuscle(r.name); info.goal = normGoal(r.category); } }));
+  }
+  return info;
+}
+function progressTable(names, tree){
+  const rowsHtml = names.map(name=>{
+    const r = progressRow(name);
+    const fmt = v => v===null ? '–' : v;
+    const dTxt = d => d===null ? '–' : d>0 ? `<span class="up">+${d}</span>` : d<0 ? `<span class="down">${d}</span>` : '±0';
+    return `<tr class="ex-row${ovExercise===name?' sel':''}" data-ex="${escapeHtml(name)}" tabindex="0">
+      <td>${escapeHtml(name)}</td><td>${r.sessions}</td><td>${fmt(r.first)} → ${fmt(r.last)}</td><td>${dTxt(r.delta)}</td><td>${fmt(r.best)}</td></tr>`;
+  }).join('');
+  return `<table class="prog-table"><thead><tr><th>Übung</th><th>Einträge</th><th>Start → aktuell</th><th>Δ</th><th>Best</th></tr></thead><tbody>${rowsHtml}</tbody></table>`;
+}
+function exerciseDetailHtml(name){
+  const info = exerciseInfo(name);
+  const tage = info.days.length ? [...new Set(info.days)].map(d=>DAY_LABELS[d].slice(0,2)).join(', ') : 'nur an abweichenden Tagen';
+  return `<section class="ex-detail" style="--c:${MUSCLE_COLOR[info.muscle]||'#9ca3af'}">
+    <div class="ex-detail-head"><span class="ex-detail-title">${escapeHtml(name)}</span><button class="ex-close" type="button" aria-label="Schließen">×</button></div>
+    <div class="ex-meta"><span><b>Muskel</b> ${info.muscle}</span><span><b>Ziel</b> ${info.goal}</span>${info.target?`<span><b>Soll</b> ${escapeHtml(info.target)}</span>`:''}${info.hint?`<span><b>Hinweis</b> ${escapeHtml(info.hint)}</span>`:''}</div>
+    ${uebungKarte(name, tage)}
+  </section>`;
+}
+function mondayOf(iso){ const d=new Date(iso+'T12:00:00'); d.setDate(d.getDate()-((d.getDay()+6)%7)); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
 function renderDay(){
   const main = document.getElementById('main');
   const day = activeDay;
@@ -506,61 +765,22 @@ function renderDay(){
   if(plan.blocks.length === 0){
     html += `<div class="rest-day"><div class="big">Trainingsplan</div>Füge über das Plus eine Übung hinzu.</div>`;
   }
-  {
-    const block = plan.blocks[0];
-    html += `<div class="block" data-block="${block.id}"><div class="block-head">
-      <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);flex:1;">${escapeHtml(block.title)}</span>
-      <button class="icon-btn add add-ex-btn" data-block="${block.id}" title="Übung hinzufügen">+</button>
+  const block = plan.blocks[0];
+  html += `<div class="block" data-block="${block.id}"><div class="block-head">
+      <span class="block-title-label">${escapeHtml(block.title)}</span>
+      <button class="icon-btn add add-ex-btn" data-block="${block.id}" title="Übung zum Plan hinzufügen">+</button>
     </div>`;
-      block.items.forEach((item)=>{
-        const saved = draftLog.entries[item.id] || {};
-        html += `
-          <div class="exercise${saved.skipped?' not-trained':''}" data-item="${item.id}" data-block="${block.id}">
-            <div class="ex-edit-row">
-              <input class="ex-name" data-item="${item.id}" value="${escapeHtml(item.name)}" placeholder="Übung">
-              <select class="ex-category" data-item="${item.id}" title="Kategorie">${CATEGORIES.map(c=>`<option value="${c}" ${(item.category||categoryFromBlock(block.title))===c?'selected':''}>${c}</option>`).join('')}</select>
-              <input class="ex-target" data-item="${item.id}" value="${escapeHtml(item.target)}" placeholder="Soll">
-              <input class="ex-hint" data-item="${item.id}" value="${escapeHtml(item.hint||'')}" placeholder="Hinweis (optional)">
-              <select class="ex-mode" data-item="${item.id}">${Object.keys(MODES).map(k=>`<option value="${k}" ${(item.mode||'sets')===k?'selected':''}>${MODES[k].label}</option>`).join('')}</select>
-              <span class="exercise-order"><button class="move-btn move-up-btn" data-item="${item.id}" data-block="${block.id}" title="Übung nach oben" ${block.items.indexOf(item)===0?'disabled':''}>↑</button><button class="move-btn move-down-btn" data-item="${item.id}" data-block="${block.id}" title="Übung nach unten" ${block.items.indexOf(item)===block.items.length-1?'disabled':''}>↓</button></span>
-              <button class="icon-btn del-item-btn" data-item="${item.id}" data-block="${block.id}" title="Übung entfernen">×</button>
-            </div>
-            <div class="sets-editor" data-item="${item.id}">
-              ${setsFor(saved).map((set,si)=>`<div class="set-row"><input class="set-reps" data-item="${item.id}" data-set="${si}" inputmode="decimal" placeholder="Anzahl / Dauer" value="${escapeHtml(set.reps)}"><input class="set-hint" data-item="${item.id}" data-set="${si}" placeholder="Hinweis (optional)" value="${escapeHtml(set.hint)}"></div>`).join('')}
-            </div>
-            <div class="set-add-row"><button type="button" class="add-set-btn" data-item="${item.id}">+ Weitere Zeile</button></div>
-            <div class="ex-log-row"><label class="not-trained-toggle"><input type="checkbox" class="not-trained-input" data-item="${item.id}" ${saved.skipped?'checked':''}> Nicht trainiert</label><select class="form-note" data-item="${item.id}"><option value="">Form</option>${[...Array(11).keys()].map(n=>`<option value="${n}" ${String(saved.form)===String(n)?'selected':''}>${n}</option>`).join('')}</select></div>
+  block.items.forEach((item,idx)=>{ html += renderPlanCard(block, item, idx, block.items.length, day, date); });
+  html += `</div>`;
 
-            <input type="text" class="ex-notes" data-item="${item.id}" placeholder="Notiz (optional)" value="${escapeHtml(saved.note||'')}">
-            <button class="hist-toggle" data-item="${item.id}">Verlauf anzeigen</button>
-            <div class="history-panel" data-item="${item.id}">${renderHistoryRows(day, item.id, date)}</div>
-          </div>`;
-      });
-    html += `</div>`;
-
-    html += `<div class="block adhoc-block"><div class="block-head"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--chalk-dim);flex:1;">Abweichungen / Sonderübungen heute</span>
-      <button class="icon-btn add" id="addAdhocBtn" title="Abweichende Übung hinzufügen">+</button></div>`;
-    draftLog.adhoc.forEach((row, idx)=>{
-      html += `
-        <div class="exercise">
-          <div class="ex-edit-row">
-            <input class="adhoc-name" data-idx="${idx}" value="${escapeHtml(row.name||'')}" placeholder="Name der Übung">
-            <select class="adhoc-category" data-idx="${idx}">${CATEGORIES.map(c=>`<option value="${c}" ${(row.category||'Kraft')===c?'selected':''}>${c}</option>`).join('')}</select>
-            <button class="icon-btn del-adhoc-btn adhoc-row-remove" data-idx="${idx}" title="Entfernen">×</button>
-          </div>
-          <div class="ex-log-row">
-            <input type="text" class="adhoc-ist" data-idx="${idx}" placeholder="z. B. 10 / 10 / 8" value="${escapeHtml(row.ist||'')}">
-            <select class="adhoc-form" data-idx="${idx}">
-              <option value="">Form</option>
-              ${[...Array(11).keys()].map(n=>`<option value="${n}" ${String(row.form)===String(n)?'selected':''}>${n}</option>`).join('')}
-            </select>
-          </div>
-          <input type="text" class="adhoc-note" data-idx="${idx}" placeholder="Notiz (optional)" value="${escapeHtml(row.note||'')}">
-          <label style="font:11px JetBrains Mono,monospace;color:var(--teal)"><input type="checkbox" class="adhoc-promote" data-idx="${idx}" ${row.promote?'checked':''}> Ab jetzt fest in den Trainingsplan übernehmen</label>
-        </div>`;
-    });
-    if(draftLog.adhoc.length===0){ html += `<div style="padding:10px 14px;color:var(--chalk-dim);font-family:'JetBrains Mono',monospace;font-size:12px;">Keine – heute nach Plan.</div>`; }
-    html += `</div>`;
+  html += `<div class="block adhoc-block"><div class="block-head">
+      <span class="block-title-label muted">Abweichungen heute</span>
+      <button class="icon-btn add" id="addAdhocBtn" title="Abweichende Übung hinzufügen">+</button>
+    </div>
+    <p class="adhoc-hint">Mit Häkchen wird die Übung ab der kommenden Woche fest in den Trainingsplan übernommen.</p>`;
+  draftLog.adhoc.forEach((row, idx)=>{ html += renderAdhocCard(row, idx); });
+  if(draftLog.adhoc.length===0){ html += `<div class="empty-note">Keine – heute nach Plan.</div>`; }
+  html += `</div>`;
 
     html += `<div class="day-notes">
       <label>Tagesnotiz</label>
@@ -571,7 +791,6 @@ function renderDay(){
     html += `<div class="save-bar">
       <button class="save" id="saveBtn">Training speichern</button>
     </div>`;
-  }
 
   main.innerHTML = html;
   attachHandlers(day);
@@ -589,7 +808,7 @@ function renderHistoryRows(day, itemId, currentDate){
   });
   rows.sort((a,b)=> b.date.localeCompare(a.date));
   if(rows.length===0) return `<div class="empty">Noch keine früheren Einträge für diese Übung.</div>`;
-  return rows.map(r=>`<div class="row"><span class="d">${fmtDateHuman(r.date)}</span><span class="v">${escapeHtml(normalizeSetSeparators(r.ist)||'–')}${r.form?` · Form ${r.form}`:''}${r.note?` · ${escapeHtml(r.note)}`:''}${r.hint?` · Hinweis: ${escapeHtml(r.hint)}`:''}</span></div>`).join('');
+  return rows.map(r=>`<div class="row"><span class="d">${fmtDateHuman(r.date)}</span><span class="v">${escapeHtml(normalizeSetSeparators(r.ist)||'–')}${r.form?` · Form ${r.form} (${escapeHtml(FORM_LABELS[r.form]||'')})`:''}${r.note?` · ${escapeHtml(r.note)}`:''}${r.hint?` · Hinweis: ${escapeHtml(r.hint)}`:''}</span></div>`).join('');
 }
 
 function attachHandlers(day){
@@ -610,7 +829,7 @@ function attachHandlers(day){
   document.querySelectorAll('.add-ex-btn').forEach(el=>{
     el.onclick = ()=>{
       const b = plan.blocks.find(bl=>bl.id===el.dataset.block);
-      if(b){ draftLog.adhoc.push({id:uid(), name:'Neue Übung', category:'Kraft', ist:'', form:'', note:'', promote:false, sourceBlock:b.id}); draftLog.deviated=true; renderDay(); }
+      if(b){ b.items.push({id:uid(), name:'Neue Übung', target:'', hint:'', category:categoryFromBlock(b.title), mode:'sets'}); debounceSavePlan(day); renderDay(); }
     };
   });
   document.querySelectorAll('.ex-name, .ex-target, .ex-hint').forEach(el=>{
@@ -625,6 +844,9 @@ function attachHandlers(day){
     };
   });
   document.querySelectorAll('.ex-category').forEach(el=>{ el.onchange=()=>{ const b=plan.blocks.find(bl=>bl.items.some(i=>i.id===el.dataset.item)); const it=b&&b.items.find(i=>i.id===el.dataset.item); if(it){it.category=el.value; debounceSavePlan(day);} }; });
+  document.querySelectorAll('.ex-muscle').forEach(el=>{
+    el.onchange=()=>{ const b=plan.blocks.find(bl=>bl.items.some(i=>i.id===el.dataset.item)); const it=b&&b.items.find(i=>i.id===el.dataset.item); if(it){ it.muscle=el.value; debounceSavePlan(day); renderDay(); } };
+  });
   document.querySelectorAll('.ex-mode').forEach(el=>{
     el.onchange = ()=>{
       const b = plan.blocks.find(bl=>bl.id===el.closest('.exercise').dataset.block);
@@ -654,7 +876,7 @@ function attachHandlers(day){
   });
 
   document.querySelectorAll('.add-set-btn').forEach(el=>{ el.onclick=()=>{ const entry=draftLog.entries[el.dataset.item]||(draftLog.entries[el.dataset.item]={}); const sets=entry.sets||(entry.sets=setsFor(entry)); sets.push({reps:'',hint:''}); renderDay(); }; });
-  document.querySelectorAll('.not-trained-input').forEach(el=>{ el.onchange=()=>{ const entry=draftLog.entries[el.dataset.item]||(draftLog.entries[el.dataset.item]={}); entry.skipped=el.checked; const card=el.closest('.exercise'); card.classList.toggle('not-trained',el.checked); }; });
+  document.querySelectorAll('.skip-toggle').forEach(el=>{ el.onclick=()=>{ const entry=draftLog.entries[el.dataset.item]||(draftLog.entries[el.dataset.item]={}); entry.skipped=!entry.skipped; el.classList.toggle('on',entry.skipped); el.setAttribute('aria-pressed',String(entry.skipped)); el.closest('.exercise').classList.toggle('not-trained',entry.skipped); }; });
   document.querySelectorAll('.set-reps, .set-hint').forEach(el=>{
     el.oninput = ()=>{ const entry=draftLog.entries[el.dataset.item]||(draftLog.entries[el.dataset.item]={}); const sets=entry.sets||(entry.sets=setsFor(entry)); const idx=Number(el.dataset.set); sets[idx]=sets[idx]||{reps:'',hint:''}; if(el.classList.contains('set-reps')) sets[idx].reps=el.value; else sets[idx].hint=el.value; entry.ist=setsToIst(sets); };
   });
@@ -673,15 +895,14 @@ function attachHandlers(day){
   });
 
   const addAdhocBtn = document.getElementById('addAdhocBtn');
-  if(addAdhocBtn) addAdhocBtn.onclick = ()=>{ draftLog.adhoc.push({id:uid(), name:'', category:'Kraft', ist:'', form:'', note:'', promote:false}); draftLog.deviated=true; renderDay(); };
+  if(addAdhocBtn) addAdhocBtn.onclick = ()=>{ draftLog.adhoc.push({id:uid(), name:'', category:'Kraft', mode:'sets', integrated:false}); draftLog.deviated=true; renderDay(); };
   document.querySelectorAll('.adhoc-name').forEach(el=>{ el.oninput = ()=>{ draftLog.adhoc[el.dataset.idx].name = el.value; }; });
-  document.querySelectorAll('.adhoc-category').forEach(el=>{ el.onchange=()=>{draftLog.adhoc[el.dataset.idx].category=el.value;}; });
-  document.querySelectorAll('.adhoc-promote').forEach(el=>{ el.onchange=()=>{draftLog.adhoc[el.dataset.idx].promote=el.checked;}; });
-  document.querySelectorAll('.adhoc-ist').forEach(el=>{ el.oninput = ()=>{ draftLog.adhoc[el.dataset.idx].ist = el.value; }; });
-  document.querySelectorAll('.adhoc-note').forEach(el=>{ el.oninput = ()=>{ draftLog.adhoc[el.dataset.idx].note = el.value; }; });
-  document.querySelectorAll('.adhoc-form').forEach(el=>{ el.onchange = ()=>{ draftLog.adhoc[el.dataset.idx].form = el.value; }; });
+  document.querySelectorAll('.adhoc-category').forEach(el=>{ el.onchange=()=>{ draftLog.adhoc[el.dataset.idx].category=el.value; }; });
+  document.querySelectorAll('.adhoc-integrate').forEach(el=>{ el.onchange=()=>{ draftLog.adhoc[el.dataset.idx].integrate=el.checked; }; });
+  document.querySelectorAll('.adhoc-muscle').forEach(el=>{ el.onchange=()=>{ draftLog.adhoc[el.dataset.idx].muscle=el.value; }; });
+  document.querySelectorAll('.adhoc-mode').forEach(el=>{ el.onchange=()=>{ draftLog.adhoc[el.dataset.idx].mode=el.value; renderDay(); }; });
   document.querySelectorAll('.del-adhoc-btn').forEach(el=>{
-    el.onclick = ()=>{ draftLog.adhoc.splice(el.dataset.idx,1); renderDay(); };
+    el.onclick = ()=>{ const row=draftLog.adhoc[el.dataset.idx]; if(row){ delete draftLog.entries[row.id]; } draftLog.adhoc.splice(el.dataset.idx,1); renderDay(); };
   });
 
   const dayNoteInput = document.getElementById('dayNoteInput');
@@ -695,10 +916,40 @@ function attachHandlers(day){
   if(saveBtn) saveBtn.onclick = ()=> saveDay(day, dateInput ? dateInput.value : draftLog._date);
 }
 
+// Abweichungen aus abgeschlossenen Wochen werden einmalig in den Trainingsplan des jeweiligen Wochentags übernommen.
+async function integrateDeviations(){
+  if(!plansActive) return;
+  const thisMonday = mondayOf(todayISO());
+  const changedDays = new Set();
+  for(const key of Object.keys(allLogs)){
+    const p = allLogs[key];
+    if(!p || !Array.isArray(p.adhoc) || !p.adhoc.length) continue;
+    const day = p.day || key.slice(4).split('|')[0];
+    const date = p.date || key.split('|')[1];
+    if(!DAY_KEYS.includes(day) || !plans[day]) continue;
+    if(mondayOf(date) >= thisMonday) continue;
+    let changed = false;
+    p.adhoc.forEach(r=>{
+      if(r.integrated || !r.integrate) return;
+      const plan = plans[day];
+      let block = plan.blocks[0];
+      if(!block){ block = {id:day+'_trainingplan', title:'Trainingsplan', items:[]}; plan.blocks=[block]; }
+      block.items.push({id:uid(), name:r.name||'Übung', target:'', hint:'', category:normGoal(r.category), muscle:r.muscle||guessMuscle(r.name), mode:r.mode||'sets', fromDeviation:date});
+      r.integrated = true;
+      r.integratedWeek = isoWeekValue(date);
+      changed = true;
+      changedDays.add(day);
+    });
+    if(changed){ allLogs[key] = p; try{ await window.storage.set(key, JSON.stringify(p)); }catch(e){} }
+  }
+  for(const day of changedDays){ try{ await window.storage.set('plan:'+day, JSON.stringify(plans[day])); }catch(e){} }
+}
+
 async function saveDay(day, date){
   const cleanEntries = {};
   Object.keys(draftLog.entries).forEach(id=>{
     const e = draftLog.entries[id];
+    if(draftLog.adhoc.some(r=>r.id===id)) return;
     if(e && (e.ist || e.form || e.note || e.hint || e.skipped || (e.sets&&e.sets.some(x=>x.reps||x.hint)))) {
       const saved = {...e};
       if(Array.isArray(saved.sets)){ saved.sets=saved.sets.map(x=>({reps:String(x.reps||'').trim(),hint:String(x.hint||'').trim()})); saved.ist=setsToIst(saved.sets); }
@@ -709,15 +960,15 @@ async function saveDay(day, date){
       cleanEntries[id] = saved;
     }
   });
-  const cleanAdhoc = draftLog.adhoc.filter(r=>r.name || r.ist || r.note);
-  // Nur explizit bestätigte Abweichungen werden dauerhaft in den Wochenplan übernommen.
-  cleanAdhoc.filter(r=>r.promote && r.name).forEach(r=>{
-    let block = plans[day].blocks[0];
-    if(!block){ block={id:day+'_trainingplan',title:'Trainingsplan '+(plans[day].focus||''),items:[]}; plans[day].blocks=[block]; }
-    block.items.push({id:uid(),name:r.name,target:'',hint:'',category:r.category||'Kraft'});
+  const adhocForSave = [];
+  draftLog.adhoc.forEach(row=>{
+    const e = draftLog.entries[row.id] || {};
+    const sets = Array.isArray(e.sets) ? e.sets.map(x=>({reps:String(x.reps||'').trim(),hint:String(x.hint||'').trim()})) : [];
+    const ist = normalizeSetSeparators(setsToIst(sets));
+    const name = String(row.name||'').trim();
+    if(!name && !ist && !e.note) return;
+    adhocForSave.push({id:row.id, name, category:row.category||'Kraft', muscle:row.muscle||guessMuscle(name), integrate:!!row.integrate, mode:row.mode||'sets', sets, ist, form:e.form||'', note:e.note||'', skipped:!!e.skipped, integrated:!!row.integrated, integratedWeek:row.integratedWeek});
   });
-  if(cleanAdhoc.some(r=>r.promote && r.name)){ debounceSavePlan(day); }
-  const adhocForSave = cleanAdhoc.filter(r=>!(r.promote && r.name));
   const payload = {day, date, entries:cleanEntries, adhoc:adhocForSave, note:draftLog.note, deviated:draftLog.deviated, savedAt:new Date().toISOString()};
   const key = `log:${day}|${date}`;
   try{
@@ -755,47 +1006,89 @@ function renderStats(){
 // ---------- Übersicht ----------
 function renderUebersicht(){
   const ov = document.getElementById('ov');
-  // Übungen nach Blocktitel gruppieren und die zugehörigen Trainingstage
-  // direkt aus dem jeweiligen Tagesplan sammeln (nicht nur über den Namen raten).
-  const gruppen = {};
-  DAY_KEYS.forEach(day=>{
-    plans[day].blocks.forEach(b=>b.items.forEach(i=>{
-      const g = i.category || categoryFromBlock(b.title);
-      const name = (i.name || '').trim() || 'Neue Übung';
-      gruppen[g] = gruppen[g] || {};
-      gruppen[g][name] = gruppen[g][name] || new Set();
-      gruppen[g][name].add(day);
-    }));
-  });
-  // Abweichende Übungen aus dem Log (Sonderübungen) ebenfalls aufnehmen
-  const adhocGruppen = {};
-  Object.values(allLogs).forEach(p=>(p.adhoc||[]).forEach(r=>{ if(r.name){ const cat=r.category||'Kraft'; adhocGruppen[cat]=adhocGruppen[cat]||new Set(); adhocGruppen[cat].add(r.name); } }));
+  const todayStr = todayISO();
+  const weekMon = mondayOf(todayStr);
 
-  if(Object.keys(gruppen).length===0 && Object.keys(adhocGruppen).length===0){
+  // Wochenkalender
+  let cal = `<h3 class="ov-section">Wochenübersicht</h3><div class="week-scroll"><div class="week-cal">`;
+  DAY_KEYS.forEach((day, idx)=>{
+    const date = datePlusDays(weekMon, idx);
+    const plan = plans[day];
+    const items = plan.blocks.flatMap(b=>b.items||[]);
+    const goals = {};
+    items.forEach(it=>{ const g = normGoal(it.category || categoryFromBlock((plan.blocks[0]||{}).title)); (goals[g] ||= []).push(it); });
+    cal += `<div class="wk-day${date===todayStr?' today':''}"><h4>${DAY_LABELS[day].slice(0,2)} ${date.slice(8)}.${date.slice(5,7)}.</h4>`;
+    if(plan.focus) cal += `<div class="wk-focus">${escapeHtml(plan.focus)}</div>`;
+    if(!items.length) cal += `<div class="wk-empty">Kein Training</div>`;
+    Object.keys(goals).sort((a,b)=>CATEGORIES.indexOf(a)-CATEGORIES.indexOf(b)).forEach(g=>{
+      cal += `<div class="wk-goal">${escapeHtml(g)}</div>`;
+      cal += goals[g].map(it=>`<span class="chip" style="--c:${MUSCLE_COLOR[muscleOf(it)]}">${escapeHtml(it.name||'Neue Übung')}${it.target?`<small> ${escapeHtml(it.target)}</small>`:''}</span>`).join('');
+    });
+    cal += `</div>`;
+  });
+  cal += `</div></div>`;
+
+  // Baum: Muskelgruppe -> Ziel -> Übungen
+  const tree = {};
+  const add = (m, g, name)=>{ tree[m] ||= {}; tree[m][g] ||= new Set(); tree[m][g].add(name); };
+  DAY_KEYS.forEach(day=>plans[day].blocks.forEach(b=>b.items.forEach(i=>{
+    add(muscleOf(i), normGoal(i.category || categoryFromBlock(b.title)), (i.name||'').trim() || 'Neue Übung');
+  })));
+  Object.values(allLogs).forEach(p=>(p.adhoc||[]).forEach(r=>{
+    if(r.name) add(r.muscle || guessMuscle(r.name), normGoal(r.category), r.name.trim());
+  }));
+
+  const legend = `<div class="legend">${MUSCLE_ORDER.map(m=>`<span style="--c:${MUSCLE_COLOR[m]}"><i></i>${m}</span>`).join('')}</div>`;
+
+  if(Object.keys(tree).length===0){
     ov.innerHTML = '<div class="ov-empty">Noch keine Übungen.</div>';
     return;
   }
 
-  let html = '';
-  Object.keys(gruppen).forEach(g=>{
-    html += `<div class="ov-group"><h3>${escapeHtml(g)}</h3>`;
-    Object.keys(gruppen[g]).forEach(name=>{
-      const tage = DAY_KEYS.filter(day=>gruppen[g][name].has(day))
-        .map(day=>DAY_LABELS[day].slice(0,2)).join(', ') || '–';
-      html += uebungKarte(name, tage);
+  // Tabelle: gefiltert nach angewähltem Körperteil, sonst alle Gruppen
+  const groups = ovSelected ? [ovSelected] : MUSCLE_ORDER;
+  let table = '';
+  groups.forEach(m=>{
+    if(!tree[m]) return;
+    const names = [];
+    Object.values(tree[m]).forEach(set=>set.forEach(n=>{ if(!names.includes(n)) names.push(n); }));
+    const kpiM = names.map(progressRow);
+    const improving = kpiM.filter(r=>r.delta>0).length, declining = kpiM.filter(r=>r.delta<0).length;
+    const total = kpiM.reduce((n,r)=>n+r.sessions,0);
+    table += `<details class="mg" ${ovSelected?'open':''} style="--c:${MUSCLE_COLOR[m]}">
+      <summary class="mg-head">${m} · ${names.length} Übungen</summary>
+      <div class="prog-kpis"><span><strong>${total}</strong> Einträge</span><span><strong class="up">${improving}</strong> verbessert</span><span><strong class="down">${declining}</strong> rückläufig</span></div>`;
+    Object.keys(tree[m]).sort((a,b)=>CATEGORIES.indexOf(a)-CATEGORIES.indexOf(b)).forEach(g=>{
+      table += `<div class="goal-block"><div class="goal-head">${escapeHtml(g)} · ${tree[m][g].size}</div>${progressTable([...tree[m][g]], tree)}</div>`;
     });
-    html += `</div>`;
+    table += `<p class="ov-hint">Zeile antippen für Details und Verlauf.</p></details>`;
   });
-  Object.keys(adhocGruppen).forEach(cat=>{
-    html += `<div class="ov-group"><h3>${escapeHtml(cat)} · Abweichungen</h3>`;
-    adhocGruppen[cat].forEach(name=>{ html += uebungKarte(name, 'nur an abweichenden Tagen'); });
-    html += `</div>`;
-  });
-  const exerciseCount = Object.values(gruppen).reduce((n,g)=>n+Object.keys(g).length,0) + Object.values(adhocGruppen).reduce((n,g)=>n+g.size,0);
+
+  const exerciseCount = Object.values(tree).reduce((n,g)=>n+Object.values(g).reduce((k,set)=>k+set.size,0),0);
   const sessionCount = Object.values(allLogs).filter(p=>p && (Object.keys(p.entries||{}).length || (p.adhoc||[]).length)).length;
   const recordedCount = Object.values(allLogs).reduce((n,p)=>n+Object.values(p.entries||{}).filter(e=>e && (e.ist || e.skipped)).length+(p.adhoc||[]).filter(e=>e.ist).length,0);
-  html = `<div class="analytics-head"><div class="analytics-kpi"><strong>${exerciseCount}</strong><span>Übungen im Plan</span></div><div class="analytics-kpi"><strong>${sessionCount}</strong><span>Trainingstage</span></div><div class="analytics-kpi"><strong>${recordedCount}</strong><span>Übungseinträge</span></div></div>` + html;
-  ov.innerHTML = html;
+  const kpi = `<div class="analytics-head"><div class="analytics-kpi"><strong>${exerciseCount}</strong><span>Übungen im Plan</span></div><div class="analytics-kpi"><strong>${sessionCount}</strong><span>Trainingstage</span></div><div class="analytics-kpi"><strong>${recordedCount}</strong><span>Übungseinträge</span></div></div>`;
+
+  const detail = ovExercise ? exerciseDetailHtml(ovExercise) : '';
+  ov.innerHTML = kpi
+    + `<h3 class="ov-section">Körpermodell</h3>` + bodyModelHtml() + legend
+    + `<h3 class="ov-section">${ovSelected ? 'Übungen · '+ovSelected : 'Alle Übungen'}</h3>` + table
+    + detail
+    + cal;
+
+  ov.querySelectorAll('[data-view]').forEach(el=>{ el.onclick=()=>{ ovView=el.dataset.view; renderUebersicht(); }; });
+  ov.querySelectorAll('[data-region]').forEach(el=>{
+    const pick=()=>{ ovSelected = (ovSelected===el.dataset.region) ? null : el.dataset.region; renderUebersicht(); };
+    el.onclick=pick;
+    el.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pick(); } };
+  });
+  ov.querySelectorAll('.ex-row').forEach(el=>{
+    const pick=()=>{ ovExercise = (ovExercise===el.dataset.ex) ? null : el.dataset.ex; renderUebersicht(); };
+    el.onclick=pick;
+    el.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pick(); } };
+  });
+  const closeBtn = ov.querySelector('.ex-close');
+  if(closeBtn) closeBtn.onclick=()=>{ ovExercise=null; renderUebersicht(); };
   ov.querySelectorAll('.hist-toggle-ov').forEach(el=>{
     el.onclick = ()=>{
       const p = el.nextElementSibling;
@@ -850,7 +1143,7 @@ function uebungKarte(name, tage){
   const values = verlauf.map(r=>prAusSaetzen(r.ist)).filter(v=>v!==null);
   const trend = values.length>=2 ? (values[0]>values[values.length-1]?'Letzter Wert höher':values[0]<values[values.length-1]?'Letzter Wert niedriger':'Stabil') : 'Noch kein Trend';
   const verlaufHtml = verlauf.length
-    ? verlauf.map(r=>`<div class="row"><span class="d">${fmtDateHuman(r.date)}</span><span class="v">${escapeHtml(normalizeSetSeparators(r.ist))}${r.form?` · Form ${r.form}`:''}${r.note?` · ${escapeHtml(r.note)}`:''}${r.hint?` · Hinweis: ${escapeHtml(r.hint)}`:''}</span></div>`).join('')
+    ? verlauf.map(r=>`<div class="row"><span class="d">${fmtDateHuman(r.date)}</span><span class="v">${escapeHtml(normalizeSetSeparators(r.ist))}${r.form?` · Form ${r.form} (${escapeHtml(FORM_LABELS[r.form]||'')})`:''}${r.note?` · ${escapeHtml(r.note)}`:''}${r.hint?` · Hinweis: ${escapeHtml(r.hint)}`:''}</span></div>`).join('')
     : `<div class="row"><span class="v">Noch keine Einträge.</span></div>`;
   return `<div class="ov-card">
     <div class="ov-top"><span class="ov-name">${escapeHtml(name)}</span><span class="ov-days">${escapeHtml(tage)}</span></div>
@@ -871,8 +1164,17 @@ function setView(v){
   document.getElementById('tabTraining').classList.toggle('active', v==='training');
   document.getElementById('tabUebersicht').classList.toggle('active', v==='uebersicht');
   document.getElementById('tabDaten').classList.toggle('active', v==='daten');
+  const menuDropdown = document.getElementById('menuDropdown');
+  const menuToggle = document.getElementById('menuToggle');
+  document.getElementById('menuCurrent').textContent = {training:'Training', uebersicht:'Übersicht', daten:'Daten'}[v];
+  menuDropdown.hidden = true; menuToggle.setAttribute('aria-expanded','false');
   if(v==='uebersicht') renderUebersicht();
 }
+document.getElementById('menuToggle').onclick = ()=>{
+  const dd = document.getElementById('menuDropdown');
+  dd.hidden = !dd.hidden;
+  document.getElementById('menuToggle').setAttribute('aria-expanded', String(!dd.hidden));
+};
 document.getElementById('tabTraining').onclick = ()=>setView('training');
 document.getElementById('tabUebersicht').onclick = ()=>setView('uebersicht');
 document.getElementById('tabDaten').onclick = ()=>setView('daten');
@@ -888,7 +1190,10 @@ document.getElementById('exportAllBtn').onclick = async ()=>{
     // Noch nicht gespeicherte Eingaben des aktuell geöffneten Tages in die Sicherung aufnehmen.
     if(draftLog && (Object.keys(draftLog.entries||{}).length || (draftLog.adhoc||[]).length || draftLog.note)){ await saveDay(activeDay,draftLog._date||todayISO()); }
     clearTimeout(saveTimer);
-    for(const day of DAY_KEYS){ if(plans[day]) await window.storage.set('plan:'+day,JSON.stringify(plans[day])); }
+    if(plansActive){
+      await window.storage.set('app:planEnabled','1');
+      for(const day of DAY_KEYS){ if(plans[day]) await window.storage.set('plan:'+day,JSON.stringify(plans[day])); }
+    }
     const listed = await window.storage.list('');
     const data = {};
     for(const key of listed.keys){ const item=await window.storage.get(key); data[key]=item.value; }
@@ -909,6 +1214,7 @@ backupInput.onchange=async()=>{
     const existing=await window.storage.list('');
     for(const key of existing.keys) await window.storage.delete(key);
     for(const [key,value] of Object.entries(backup.data)){ await window.storage.set(key,value); }
+    if(Object.keys(backup.data).some(k=>k.startsWith('plan:'))) await window.storage.set('app:planEnabled','1');
     showToast('Sicherung importiert ✓'); location.reload();
   }catch(e){ alert('Import fehlgeschlagen: '+e.message); }
   finally{backupInput.value='';}
@@ -954,6 +1260,7 @@ uploadInput.onchange = async ()=>{
       await window.storage.set('plan:'+day,JSON.stringify(plans[day]));
     }
     await window.storage.set('app:planEnabled','1');
+    plansActive = true;
     loadDraft(activeDay,draftLog._date||todayISO());
     renderNav(); renderDay(); renderUebersicht(); renderStats();
     showToast('Trainingsplan importiert ✓');
@@ -963,6 +1270,7 @@ uploadInput.onchange = async ()=>{
 
 (async function init(){
   await loadAll();
+  await integrateDeviations();
   loadDraft(activeDay, todayISO());
   renderNav();
   renderDay();
